@@ -9,7 +9,7 @@
 
 ## Fase 1: Base del proyecto
 - [x] **T002** Crear proyecto Vite + TypeScript, Vitest y Playwright (WebKit). Agregar `npm run dev`, `test`, `build`. _(Nota: la prueba e2e con WebKit no corre en la computadora de Jose, porque Playwright pide librerías de Ubuntu 24.04; se ejecuta en GitHub Actions, `.github/workflows/ci.yml`.)_
-- [ ] **T003** Conectar el repositorio a Cloudflare Pages: cada PR genera una vista previa y `main` se publica.
+- [ ] **T003** Conectar el repositorio a Cloudflare (Workers con archivos estáticos, `wrangler.jsonc`): cada PR genera una vista previa y `main` se publica.
 - [ ] **T004** [P] Manifest de la PWA, íconos y nombre de la app. (H5.1, H5.2)
 
 ## Fase 2: Lógica sin interfaz (con pruebas primero)

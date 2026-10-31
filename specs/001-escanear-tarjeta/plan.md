@@ -20,7 +20,7 @@ Una aplicación web estática (PWA) que corre completa en Safari del iPhone. Tom
 | Modo sin internet | Fuera de la primera versión (decisión 4) | Más adelante: `vite-plugin-pwa`. Mientras tanto, Safari guarda en caché los archivos de idioma |
 | Pruebas unitarias | Vitest | Para el separador de campos y el generador de vCard |
 | Pruebas de punta a punta | Playwright con WebKit (motor de Safari) | Lo más parecido a Safari que corre en la computadora |
-| Hosting | Cloudflare Pages conectado al repositorio de GitHub | Gratis, HTTPS (necesario para la cámara y la PWA) |
+| Hosting | Cloudflare (Workers con archivos estáticos, `wrangler.jsonc`) conectado al repositorio de GitHub | Gratis, HTTPS (necesario para la cámara y la PWA). Es el flujo que ofrece hoy el panel de Cloudflare; sigue siendo solo hosting estático |
 
 ## Cumplimiento de la constitución
 - **I. Privacidad:** no hay llamadas a servidores con datos; solo se descargan archivos estáticos propios. ✔
