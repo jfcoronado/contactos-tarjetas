@@ -12,6 +12,23 @@ Cuando alguien recibe una tarjeta de presentación, pasar los datos a mano a los
 
 **Éxito significa:** pasar de tener la tarjeta en la mano a tener el contacto guardado en menos de 30 segundos, corrigiendo como mucho uno o dos campos.
 
+## Campos del contacto
+
+Estos son los datos que la app intenta extraer de la tarjeta. Todos se pueden corregir antes de guardar.
+
+| Campo | ¿Varios? | Ejemplo | Cómo lo reconoce |
+|---|---|---|---|
+| Nombre | No | María José | Línea con palabras en mayúscula inicial, normalmente la de letra más grande |
+| Apellido | No | de la Fuente | Se separa del nombre completo |
+| Empresa | No | Grupo Acme S.A. de C.V. | "S.A.", "Inc.", "Grupo", o coincide con el dominio del correo |
+| Cargo | No | Directora Comercial | Palabras como Director, Gerente, CEO, Ingeniero |
+| Teléfono | Sí (móvil, trabajo, fax, otro) | +52 55 1234 5678 | Formato de número; el tipo sale de "Cel", "Tel", "Fax" |
+| Correo | Sí | maria@acme.com | Formato de correo |
+| Sitio web | No | www.acme.com | "www." o "http" |
+| Dirección | No | Av. Reforma 123, Col. Centro, CDMX | "Calle", "Av.", "Col.", "C.P." |
+| Notas | No | (texto libre) | Lo llena el usuario |
+| Texto sin asignar | No se guarda | — | Lo que no encajó en ningún campo, para copiarlo a mano |
+
 ## Historias de usuario
 
 ### H1. Tomar foto de una tarjeta (Prioridad: P1)
@@ -27,7 +44,7 @@ Como usuario, quiero tomar una foto de una tarjeta con la cámara del iPhone par
 Como usuario, quiero que la app reconozca el texto y lo reparta en los campos del contacto para ahorrar tiempo.
 
 **Criterios de aceptación**
-1. **Dado** una foto legible, **cuando** termina la lectura, **entonces** la app propone valores para: nombre, apellido, empresa, cargo, teléfono(s), correo(s), sitio web y dirección.
+1. **Dado** una foto legible, **cuando** termina la lectura, **entonces** la app propone valores para los campos de la sección "Campos del contacto".
 2. **Dado** que la lectura tarda, **cuando** estoy esperando, **entonces** veo un indicador de progreso.
 3. **Dado** un correo, sitio web o teléfono en la tarjeta, **cuando** termina la lectura, **entonces** quedan en su campo correcto en al menos 9 de cada 10 tarjetas de prueba.
 4. **Dado** que la app no reconoce texto, **cuando** termina la lectura, **entonces** me lo dice y me ofrece repetir la foto o llenar los campos a mano.
@@ -100,7 +117,7 @@ Como usuario, quiero escanear tarjetas aunque no tenga señal (por ejemplo, en u
 
 ## Preguntas abiertas para Jose
 1. **Idiomas de las tarjetas:** ¿solo español, o también inglés? ¿Otro idioma? (Afecta el tamaño de descarga y la precisión.)
-2. **Campos:** ¿falta alguno? (por ejemplo LinkedIn, WhatsApp, redes sociales, RFC).
+2. **Campos:** ¿falta alguno en la tabla "Campos del contacto"? (por ejemplo LinkedIn, WhatsApp, redes sociales, RFC).
 3. **País de los teléfonos:** ¿qué país es el más común, para dar formato a los números sin prefijo?
 4. **Sin internet:** ¿es indispensable desde la primera versión? (H6)
 5. **Foto en el contacto:** ¿guardar la imagen de la tarjeta en el contacto? (H4.4)
