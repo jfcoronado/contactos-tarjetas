@@ -5,7 +5,7 @@
 > Lista ordenada de pasos pequeños. `[P]` = se puede hacer en paralelo con otras `[P]` de la misma fase. Entre paréntesis, la historia o criterio de la spec que cubre.
 
 ## Fase 0: Validar el riesgo principal
-- [ ] **T001** Prototipo desechable: página mínima con un `.vcf` fijo, publicada en Cloudflare Pages. Probar en el iPhone de Jose, en Safari y como app instalada, la opción A (compartir) y la B (descarga), con un `.vcf` que incluya foto y notas. Anotar el resultado en `plan.md`. (H4.1)
+- [x] **T001** Prototipo desechable: página mínima con un `.vcf` fijo, publicada en Cloudflare Pages. Probar en el iPhone de Jose, en Safari y como app instalada, la opción A (compartir) y la B (descarga), con un `.vcf` que incluya foto y notas. Anotar el resultado en `plan.md`. (H4.1)
 
 ## Fase 1: Base del proyecto
 - [ ] **T002** Crear proyecto Vite + TypeScript, Vitest y Playwright (WebKit). Agregar `npm run dev`, `test`, `build`.
@@ -28,7 +28,7 @@
 ## Fase 4: Historias H3 + H4 (revisar y guardar)
 - [ ] **T014** Pantalla Revisar: foto + campos editables, agregar/borrar teléfonos y correos, "Texto sin asignar", campo "Dónde lo conocí". (H3.1–H3.3, H3.5)
 - [ ] **T015** Validación: nombre o empresa obligatorio. (H3.4)
-- [ ] **T016** `entrega.ts` con la opción ganadora de T001 y respaldo. (H4.1)
+- [ ] **T016** `entrega.ts` con la opción ganadora de T001 (B, descarga con enlace blob) y respaldo (A, compartir). (H4.1)
 - [ ] **T017** Limpiar foto y datos tras guardar; botón "Escanear otra". (H4.3, RF-09)
 - [ ] **T018** Prueba de punta a punta con Playwright: imagen de ejemplo → formulario → vCard generado.
 
