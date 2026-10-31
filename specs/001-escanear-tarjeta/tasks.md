@@ -8,7 +8,7 @@
 - [x] **T001** Prototipo desechable: página mínima con un `.vcf` fijo, publicada en Cloudflare Pages. Probar en el iPhone de Jose, en Safari y como app instalada, la opción A (compartir) y la B (descarga), con un `.vcf` que incluya foto y notas. Anotar el resultado en `plan.md`. (H4.1)
 
 ## Fase 1: Base del proyecto
-- [x] **T002** Crear proyecto Vite + TypeScript, Vitest y Playwright (WebKit). Agregar `npm run dev`, `test`, `build`. _(Nota: `npm run test:e2e` no corre en la computadora de Jose, porque la build de WebKit de Playwright pide librerías de Ubuntu 24.04; queda pendiente decidir dónde correr el e2e antes de T018.)_
+- [x] **T002** Crear proyecto Vite + TypeScript, Vitest y Playwright (WebKit). Agregar `npm run dev`, `test`, `build`. _(Nota: la prueba e2e con WebKit no corre en la computadora de Jose, porque Playwright pide librerías de Ubuntu 24.04; se ejecuta en GitHub Actions, `.github/workflows/ci.yml`.)_
 - [ ] **T003** Conectar el repositorio a Cloudflare Pages: cada PR genera una vista previa y `main` se publica.
 - [ ] **T004** [P] Manifest de la PWA, íconos y nombre de la app. (H5.1, H5.2)
 
