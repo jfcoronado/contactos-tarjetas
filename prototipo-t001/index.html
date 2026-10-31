@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="T001">
+<link rel="manifest" href="manifest.webmanifest">
+<title>T001 · Prueba de vCard</title>
+<style>
+  body { font: 16px system-ui, sans-serif; margin: 0; padding: 16px; max-width: 480px; }
+  button, a.btn { display: block; width: 100%; box-sizing: border-box; margin: 12px 0; padding: 14px;
+    font-size: 17px; text-align: center; border: 0; border-radius: 10px; background: #0a84ff; color: #fff; text-decoration: none; }
+  pre { background: #f2f2f7; padding: 10px; border-radius: 8px; white-space: pre-wrap; font-size: 13px; }
+  h1 { font-size: 20px; } h2 { font-size: 16px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<h1>T001 · Prueba de entrega del .vcf</h1>
+<p>Contacto de ejemplo con foto, acentos, ñ y notas.</p>
+
+<h2>Entorno</h2>
+<pre id="entorno">…</pre>
+
+<h2>Opción A · Compartir</h2>
+<button id="a">A · navigator.share con archivo</button>
+
+<h2>Opción B · Descarga</h2>
+<a class="btn" id="b1" href="ejemplo.vcf">B1 · Enlace directo al .vcf</a>
+<a class="btn" id="b2" download="ejemplo.vcf">B2 · Enlace blob con download</a>
+
+<h2>Resultado</h2>
+<pre id="log">(sin acciones)</pre>
+
+<script>
+const log = (m) => { document.getElementById('log').textContent += '\n' + new Date().toLocaleTimeString() + ' ' + m; };
+document.getElementById('log').textContent = '';
+let archivo;
+fetch('ejemplo.vcf').then(r => r.blob()).then(b => {
+  archivo = new File([b], 'ejemplo.vcf', { type: 'text/vcard' });
+  document.getElementById('b2').href = URL.createObjectURL(archivo);
+  const puedeCompartir = !!(navigator.canShare && navigator.canShare({ files: [archivo] }));
+  document.getElementById('entorno').textContent =
+    `Modo instalada (standalone): ${navigator.standalone === true || matchMedia('(display-mode: standalone)').matches}\n` +
+    `navigator.share: ${!!navigator.share}\n` +
+    `canShare con archivo: ${puedeCompartir}\n` +
+    `Tamaño .vcf: ${(b.size / 1024).toFixed(1)} KB\n` +
+    `Navegador: ${navigator.userAgent}`;
+  log('listo');
+});
+document.getElementById('a').onclick = async () => {
+  try { await navigator.share({ files: [archivo], title: 'Contacto' }); log('A: share completado'); }
+  catch (e) { log('A: ' + e.name + ' — ' + e.message); }
+};
+document.getElementById('b1').onclick = () => log('B1 tocado');
+document.getElementById('b2').onclick = () => log('B2 tocado');
+</script>
+</body>
+</html>

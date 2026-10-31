@@ -90,6 +90,17 @@ Las reglas se prueban con un conjunto de tarjetas de ejemplo (texto ya leído) e
 - **Opción B (respaldo):** enlace de descarga del archivo `.vcf`; Safari muestra la vista previa con "Crear contacto nuevo".
 - Safari se comporta distinto dentro de una PWA instalada que en el navegador normal, así que la **primera tarea técnica es un prototipo desechable** para probar ambas opciones en el iPhone de Jose en los dos modos.
 
+#### Resultado del prototipo T001 (2026-10-31, iPhone de Jose, PWA agregada al inicio)
+| Opción | Resultado |
+|---|---|
+| A · `navigator.share` con `.vcf` | Funciona, pero la hoja de compartir solo ofrece WhatsApp, AirDrop, Mail, Copiar y Guardar en Archivos. **No ofrece la app Contactos**: para crear el contacto hay que guardar en Archivos, abrir el archivo y tocar "Crear contacto nuevo". |
+| B1 · enlace directo al `.vcf` | Muestra la vista previa con **"Crear contacto nuevo"**. |
+| B2 · enlace blob con `download` | Igual que B1. |
+
+**Decisión:** la opción **B** es la principal (menos pasos, abre directo la vista de contacto de iOS). A queda solo como respaldo, p. ej. para enviar la tarjeta por AirDrop o WhatsApp. Para B se usa el enlace blob (B2), que no requiere un archivo en el servidor y mantiene los datos en el teléfono (Constitución I).
+
+**Confirmado después:** (1) B funciona igual en una pestaña normal de Safari, sin instalar; (2) el contacto creado conserva la foto, los acentos y la ñ, la coma de la empresa, la dirección con "Piso 4" y las notas en líneas separadas.
+
 ### Foto y notas en el contacto
 - **Foto:** se recorta y reduce la imagen de la tarjeta a unos 600 px de ancho en JPEG (calidad ~0.7), para que el `.vcf` pese menos de ~150 KB, y se incluye en el vCard como `PHOTO;ENCODING=b;TYPE=JPEG:` en base64. iOS la muestra como foto del contacto.
 - **Notas:** el campo `NOTE` del vCard lleva "Escaneado el DD/MM/AAAA", luego "Dónde lo conocí: …" si se llenó, y luego lo que escriba el usuario.
