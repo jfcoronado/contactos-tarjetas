@@ -15,9 +15,9 @@ Una aplicación web estática (PWA) que corre completa en Safari del iPhone. Tom
 | Herramienta de build | Vite | Simple, rápida, con plugin PWA |
 | Interfaz | HTML y CSS sin framework | Pocas pantallas; menos dependencias (Constitución V) |
 | OCR | Tesseract.js v5, archivos servidos desde nuestro propio dominio | Corre en el teléfono (Constitución I) y funciona sin internet |
-| Idiomas OCR | `spa` + `eng` (pendiente de confirmar) | Ver pregunta abierta 1 de la spec |
-| Teléfonos | `libphonenumber-js` (metadatos mínimos) | Reconoce y da formato a números de cualquier país |
-| Modo sin internet | `vite-plugin-pwa` (service worker con Workbox) | Guarda la app y los datos de idioma en el teléfono |
+| Idiomas OCR | `spa` + `eng` | Decisión 1 de la spec: español e inglés |
+| Teléfonos | `libphonenumber-js` (metadatos completos) | Reconoce números de cualquier país (decisión 3) |
+| Modo sin internet | Fuera de la primera versión (decisión 4) | Más adelante: `vite-plugin-pwa`. Mientras tanto, Safari guarda en caché los archivos de idioma |
 | Pruebas unitarias | Vitest | Para el separador de campos y el generador de vCard |
 | Pruebas de punta a punta | Playwright con WebKit (motor de Safari) | Lo más parecido a Safari que corre en la computadora |
 | Hosting | Cloudflare Pages conectado al repositorio de GitHub | Gratis, HTTPS (necesario para la cámara y la PWA) |
@@ -25,7 +25,7 @@ Una aplicación web estática (PWA) que corre completa en Safari del iPhone. Tom
 ## Cumplimiento de la constitución
 - **I. Privacidad:** no hay llamadas a servidores con datos; solo se descargan archivos estáticos propios. ✔
 - **II. Sin costos:** Cloudflare Pages gratis, librerías de código abierto. ✔
-- **III. Safari iOS:** las APIs usadas (input de cámara, Web Share, service worker) existen en iOS 17. ✔
+- **III. Safari iOS:** las APIs usadas (input de cámara, Web Share) existen en iOS 17. ✔
 - **IV. Revisión del usuario:** el formulario siempre aparece antes de guardar, e iOS pide confirmación. ✔
 - **V. Simple:** sin framework de interfaz; tres pantallas. ✔
 - **VI. SDD:** cada tarea apunta a un criterio de aceptación. ✔
@@ -35,7 +35,7 @@ Una aplicación web estática (PWA) que corre completa en Safari del iPhone. Tom
 ### Pantallas
 1. **Inicio:** botón "Escanear tarjeta", botón "Elegir de fotos", ayuda para instalar si no está instalada.
 2. **Leyendo:** la foto y una barra de progreso.
-3. **Revisar:** la foto arriba (se puede ampliar), los campos editables abajo, "Texto sin asignar", y el botón "Guardar contacto".
+3. **Revisar:** la foto arriba (se puede ampliar), los campos editables abajo, "Texto sin asignar", el campo opcional "Dónde lo conocí" y el botón "Guardar contacto".
 
 ### Flujo de datos
 ```
@@ -66,7 +66,9 @@ interface Contacto {
   correos: string[];
   sitioWeb: string;
   direccion: string;
+  dondeLoConoci: string;
   notas: string;
+  foto: Blob | null; // foto de la tarjeta, reducida, para el contacto
   sinAsignar: string[]; // líneas que el separador no pudo clasificar
 }
 ```
@@ -74,11 +76,11 @@ interface Contacto {
 ### Reglas del separador (primera versión)
 1. **Correo:** expresión regular de correo. Muy confiable.
 2. **Sitio web:** `www.` o `http`, o dominio que no sea parte de un correo.
-3. **Teléfono:** `libphonenumber-js` busca números; el tipo sale de palabras cercanas ("Cel", "Móvil", "Tel", "Of.", "Fax").
-4. **Cargo:** líneas con palabras como Director, Gerente, CEO, Ingeniero, Manager, Coordinador…
+3. **Teléfono:** `libphonenumber-js` busca números de cualquier país; si el número trae prefijo internacional se le da formato, si no, se deja como está escrito (sin adivinar país). El tipo sale de palabras cercanas en español o inglés ("Cel", "Móvil", "Mobile", "Tel", "Phone", "Of.", "Office", "Fax").
+4. **Cargo:** líneas con palabras en español o inglés como Director, Gerente, CEO, Ingeniero, Manager, Engineer, Coordinador, Sales…
 5. **Empresa:** líneas con S.A., S.A. de C.V., S.L., Inc., LLC, Ltd., Grupo…, o que coinciden con el dominio del correo.
 6. **Nombre:** línea con 2 a 4 palabras capitalizadas, sin números, idealmente la de letra más grande (Tesseract da la altura de cada línea). Se quitan títulos (Ing., Lic., Dr.) y se separa nombre y apellido.
-7. **Dirección:** líneas con números y palabras como Calle, Av., Col., C.P., Piso, Suite.
+7. **Dirección:** líneas con números y palabras como Calle, Av., Col., C.P., Piso, Street, St., Ave., Suite, Floor, ZIP.
 8. Lo demás va a `sinAsignar`.
 
 Las reglas se prueban con un conjunto de tarjetas de ejemplo (texto ya leído) en pruebas unitarias, para medir el criterio H2.3.
@@ -88,9 +90,12 @@ Las reglas se prueban con un conjunto de tarjetas de ejemplo (texto ya leído) e
 - **Opción B (respaldo):** enlace de descarga del archivo `.vcf`; Safari muestra la vista previa con "Crear contacto nuevo".
 - Safari se comporta distinto dentro de una PWA instalada que en el navegador normal, así que la **primera tarea técnica es un prototipo desechable** para probar ambas opciones en el iPhone de Jose en los dos modos.
 
-### Modo sin internet
-- El service worker guarda HTML, JS, CSS, íconos, el worker y el núcleo WASM de Tesseract, y los archivos de idioma (`spa.traineddata`, `eng.traineddata`, unos 10–15 MB en total).
-- Se descargan en la primera visita con un mensaje "Preparando para usar sin internet…".
+### Foto y notas en el contacto
+- **Foto:** se recorta y reduce la imagen de la tarjeta a unos 600 px de ancho en JPEG (calidad ~0.7), para que el `.vcf` pese menos de ~150 KB, y se incluye en el vCard como `PHOTO;ENCODING=b;TYPE=JPEG:` en base64. iOS la muestra como foto del contacto.
+- **Notas:** el campo `NOTE` del vCard lleva "Escaneado el DD/MM/AAAA", luego "Dónde lo conocí: …" si se llenó, y luego lo que escriba el usuario.
+
+### Modo sin internet (versión posterior)
+- Fuera de la primera versión. Cuando se haga: service worker con `vite-plugin-pwa` que guarde la app, el worker y núcleo WASM de Tesseract y los archivos de idioma (unos 10–15 MB).
 
 ## Estructura del repositorio
 ```
@@ -112,4 +117,4 @@ tests/
 | iOS no abre el `.vcf` dentro de la PWA instalada | Prototipo en la tarea T001; plan B con descarga o abrir en Safari |
 | OCR lento o impreciso | Preprocesado de imagen; limitar idiomas; el usuario siempre corrige |
 | Tamaño de descarga de los idiomas | Solo los idiomas necesarios; descarga única en caché |
-| iOS borra la caché de PWAs que no se usan en semanas | La app vuelve a descargar los datos al abrirse con internet |
+| La foto hace que el `.vcf` sea muy pesado o iOS la ignore | Reducir tamaño; probar en T001 un `.vcf` con foto |

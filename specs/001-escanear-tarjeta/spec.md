@@ -4,7 +4,7 @@
 **Estado:** Borrador, en revisión
 **Fecha:** 2026-10-31
 
-> Esta spec describe **qué** debe hacer la app y **por qué**, sin decir cómo se programa. Los puntos marcados con **[NECESITA ACLARACIÓN]** son decisiones pendientes de Jose.
+> Esta spec describe **qué** debe hacer la app y **por qué**, sin decir cómo se programa. Las decisiones de producto de Jose están en la sección "Decisiones tomadas" al final.
 
 ## Contexto y objetivo
 
@@ -26,7 +26,10 @@ Estos son los datos que la app intenta extraer de la tarjeta. Todos se pueden co
 | Correo | Sí | maria@acme.com | Formato de correo |
 | Sitio web | No | www.acme.com | "www." o "http" |
 | Dirección | No | Av. Reforma 123, Col. Centro, CDMX | "Calle", "Av.", "Col.", "C.P." |
-| Notas | No | (texto libre) | Lo llena el usuario |
+| Teléfono (formato) | — | +1 415 555 0100 | Puede ser de cualquier país. Si trae prefijo (+52, +1…) se reconoce el país; si no, se deja tal como está escrito |
+| Dónde lo conocí | No | Expo Industrial 2026 | Lo escribe el usuario (opcional); se guarda en las notas |
+| Notas | No | Escaneado el 31/10/2026. Dónde lo conocí: Expo Industrial 2026 | La app agrega la fecha de escaneo y "Dónde lo conocí"; el usuario puede agregar más |
+| Foto | No | (imagen de la tarjeta) | La foto de la tarjeta se guarda como foto del contacto |
 | Texto sin asignar | No se guarda | — | Lo que no encajó en ningún campo, para copiarlo a mano |
 
 ## Historias de usuario
@@ -58,6 +61,7 @@ Como usuario, quiero corregir los datos detectados porque el reconocimiento pued
 2. **Dado** un campo vacío, **cuando** quiero, **entonces** puedo agregar un teléfono o correo adicional.
 3. **Dado** que estoy editando, **cuando** miro la pantalla, **entonces** veo la foto de la tarjeta para comparar.
 4. **Dado** que no hay nombre ni empresa, **cuando** intento guardar, **entonces** la app me pide al menos uno de los dos.
+5. **Dado** que estoy revisando, **cuando** veo el formulario, **entonces** hay un campo opcional "Dónde lo conocí".
 
 ### H4. Guardar en los contactos del iPhone (Prioridad: P1)
 Como usuario, quiero guardar el contacto en la app Contactos de mi iPhone para tenerlo con los demás.
@@ -66,7 +70,8 @@ Como usuario, quiero guardar el contacto en la app Contactos de mi iPhone para t
 1. **Dado** los datos revisados, **cuando** toco "Guardar contacto", **entonces** iOS muestra la tarjeta de contacto con la opción "Crear contacto nuevo".
 2. **Dado** que confirmo en iOS, **cuando** abro la app Contactos, **entonces** el contacto aparece con todos los campos que llené, con acentos y "ñ" correctos.
 3. **Dado** que guardé, **cuando** vuelvo a la app, **entonces** puedo escanear otra tarjeta con un toque.
-4. **[NECESITA ACLARACIÓN]** ¿Se incluye la foto de la tarjeta dentro del contacto (como foto o en notas)? Propuesta: no en la primera versión.
+4. **Dado** que guardé el contacto, **cuando** lo abro en la app Contactos, **entonces** la foto de la tarjeta aparece como foto del contacto.
+5. **Dado** que guardé el contacto, **cuando** lo abro en Contactos, **entonces** las notas dicen "Escaneado el [fecha]" y, si lo llené, "Dónde lo conocí: …".
 
 ### H5. Instalar la app en la pantalla de inicio (Prioridad: P2)
 Como usuario, quiero abrir la app desde un ícono en mi pantalla de inicio, como cualquier otra app.
@@ -76,12 +81,13 @@ Como usuario, quiero abrir la app desde un ícono en mi pantalla de inicio, como
 2. **Dado** que la abro desde el ícono, **cuando** se carga, **entonces** se ve a pantalla completa, sin la barra de Safari.
 3. **Dado** que es la primera vez, **cuando** abro la app en Safari, **entonces** veo una breve instrucción de cómo instalarla.
 
-### H6. Usar la app sin internet (Prioridad: P2)
+### H6. Usar la app sin internet (Prioridad: P3, fuera de la primera versión)
 Como usuario, quiero escanear tarjetas aunque no tenga señal (por ejemplo, en un evento).
 
 **Criterios de aceptación**
 1. **Dado** que abrí la app al menos una vez con internet, **cuando** estoy sin conexión, **entonces** puedo hacer el flujo completo: foto, lectura, revisión y guardado.
-2. **[NECESITA ACLARACIÓN]** ¿Es imprescindible desde la primera versión o puede esperar?
+
+> Decisión: no es necesario en la primera versión. Se deja escrita para una versión posterior.
 
 ## Casos límite
 - Tarjeta con fondo oscuro y letras claras.
@@ -100,8 +106,12 @@ Como usuario, quiero escanear tarjetas aunque no tenga señal (por ejemplo, en u
 - **RF-05** Generar un contacto en formato vCard (versión 3.0) con codificación UTF-8.
 - **RF-06** Entregar el contacto a iOS para que el usuario lo guarde en Contactos.
 - **RF-07** Ser instalable en la pantalla de inicio (PWA).
-- **RF-08** Funcionar sin conexión tras la primera carga (sujeto a H6).
-- **RF-09** No guardar fotos ni datos personales después de terminar cada contacto.
+- **RF-08** *(versión posterior)* Funcionar sin conexión tras la primera carga (H6).
+- **RF-09** No guardar fotos ni datos personales dentro de la app después de terminar cada contacto (la foto solo queda en el contacto de iOS).
+- **RF-10** Reconocer tarjetas en español y en inglés.
+- **RF-11** Reconocer teléfonos de cualquier país.
+- **RF-12** Incluir la foto de la tarjeta (reducida) como foto del contacto.
+- **RF-13** Agregar a las notas la fecha de escaneo y el campo opcional "Dónde lo conocí".
 
 ## Requisitos no funcionales
 - **RNF-01** La lectura de una tarjeta tarda menos de 10 segundos en un iPhone de los últimos 4 años.
@@ -113,12 +123,13 @@ Como usuario, quiero escanear tarjetas aunque no tenga señal (por ejemplo, en u
 - App nativa en la App Store.
 - Android (puede funcionar, pero no se prueba).
 - Escaneo de varias tarjetas a la vez.
+- Uso sin internet (queda para una versión posterior, ver H6).
 - Integración con CRM (HubSpot, Salesforce, etc.).
 
-## Preguntas abiertas para Jose
-1. **Idiomas de las tarjetas:** ¿solo español, o también inglés? ¿Otro idioma? (Afecta el tamaño de descarga y la precisión.)
-2. **Campos:** ¿falta alguno en la tabla "Campos del contacto"? (por ejemplo LinkedIn, WhatsApp, redes sociales, RFC).
-3. **País de los teléfonos:** ¿qué país es el más común, para dar formato a los números sin prefijo?
-4. **Sin internet:** ¿es indispensable desde la primera versión? (H6)
-5. **Foto en el contacto:** ¿guardar la imagen de la tarjeta en el contacto? (H4.4)
-6. **Notas automáticas:** ¿agregar en las notas "Escaneado el [fecha]" o un campo "Dónde lo conocí"?
+## Decisiones tomadas (Jose, 2026-10-31)
+1. **Idiomas de las tarjetas:** español e inglés.
+2. **Campos:** los de la tabla "Campos del contacto" son suficientes.
+3. **Teléfonos:** pueden ser de cualquier país; no hay país por defecto.
+4. **Sin internet:** no es necesario en la primera versión.
+5. **Foto:** sí se guarda la foto de la tarjeta en el contacto.
+6. **Notas:** se agrega la fecha de escaneo y un campo "Dónde lo conocí".
