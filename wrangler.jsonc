@@ -3,6 +3,10 @@
   "name": "contactos-tarjetas",
   "compatibility_date": "2026-10-23",
   // Solo se publican los archivos estáticos de la app; no hay código de servidor.
+  // Wrangler genera dist/ por su cuenta; así el deploy funciona aunque el panel no ejecute el build antes.
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     "directory": "./dist"
   }
