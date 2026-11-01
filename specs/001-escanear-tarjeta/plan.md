@@ -16,7 +16,7 @@ Una aplicación web estática (PWA) que corre completa en Safari del iPhone. Tom
 | Interfaz | HTML y CSS sin framework | Pocas pantallas; menos dependencias (Constitución V) |
 | OCR | Tesseract.js v5, archivos servidos desde nuestro propio dominio | Corre en el teléfono (Constitución I) y funciona sin internet |
 | Idiomas OCR | `spa` + `eng` | Decisión 1 de la spec: español e inglés |
-| Teléfonos | `libphonenumber-js` (metadatos completos) | Reconoce números de cualquier país (decisión 3) |
+| Teléfonos | Expresión regular propia (8–15 dígitos, con `+`, paréntesis, espacios y guiones) | Reconoce números de cualquier país (decisión 3) y los deja tal como están escritos, sin adivinar el país. Se descartó `libphonenumber-js` (T009): no hacía falta para detectar y pesa en la primera carga (RNF-02); se puede retomar si se quiere dar formato o validar |
 | Modo sin internet | Fuera de la primera versión (decisión 4) | Más adelante: `vite-plugin-pwa`. Mientras tanto, Safari guarda en caché los archivos de idioma |
 | Pruebas unitarias | Vitest | Para el separador de campos y el generador de vCard |
 | Pruebas de punta a punta | Playwright con WebKit (motor de Safari) | Lo más parecido a Safari que corre en la computadora |
@@ -76,7 +76,7 @@ interface Contacto {
 ### Reglas del separador (primera versión)
 1. **Correo:** expresión regular de correo. Muy confiable.
 2. **Sitio web:** `www.` o `http`, o dominio que no sea parte de un correo.
-3. **Teléfono:** `libphonenumber-js` busca números de cualquier país; si el número trae prefijo internacional se le da formato, si no, se deja como está escrito (sin adivinar país). El tipo sale de palabras cercanas en español o inglés ("Cel", "Móvil", "Mobile", "Tel", "Phone", "Of.", "Office", "Fax").
+3. **Teléfono:** una expresión regular busca secuencias de 8 a 15 dígitos (con `+`, paréntesis, espacios, puntos y guiones) y las deja tal como están escritas, sin adivinar el país. El tipo sale de las palabras antes del número (fax > móvil > trabajo; sin etiqueta, "otro"). El tipo sale de palabras cercanas en español o inglés ("Cel", "Móvil", "Mobile", "Tel", "Phone", "Of.", "Office", "Fax").
 4. **Cargo:** líneas con palabras en español o inglés como Director, Gerente, CEO, Ingeniero, Manager, Engineer, Coordinador, Sales…
 5. **Empresa:** líneas con S.A., S.A. de C.V., S.L., Inc., LLC, Ltd., Grupo…, o que coinciden con el dominio del correo.
 6. **Nombre:** línea con 2 a 4 palabras capitalizadas, sin números, idealmente la de letra más grande (Tesseract da la altura de cada línea). Se quitan títulos (Ing., Lic., Dr.) y se separa nombre y apellido.

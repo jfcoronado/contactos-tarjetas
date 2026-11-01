@@ -8,12 +8,9 @@
 // `esperado.telefonos[].numero`, `correos` y `sitioWeb` van tal como están escritos en la tarjeta,
 // sin la etiqueta ("Cel.", "Tel:"). Varias direcciones se unen con "\n".
 // Las pruebas del 90 % (H2.3) miden correo, sitio web y teléfono; el resto es informativo.
-import type { Contacto } from '../../src/contacto';
+import type { Contacto, LineaOcr } from '../../src/contacto';
 
-export interface LineaOcr {
-  texto: string;
-  altura: number;
-}
+export type { LineaOcr };
 
 export type EsperadoTarjeta = Pick<
   Contacto,

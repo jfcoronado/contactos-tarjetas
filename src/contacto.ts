@@ -19,3 +19,9 @@ export interface Contacto {
   foto: Blob | null; // foto de la tarjeta, reducida, para el contacto
   sinAsignar: string[]; // líneas que el separador no pudo clasificar
 }
+
+/** Una línea de texto que devolvió el OCR, con su altura aproximada en píxeles (el nombre suele ser lo más grande). */
+export interface LineaOcr {
+  texto: string;
+  altura: number;
+}
