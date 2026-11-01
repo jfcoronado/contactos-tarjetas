@@ -144,6 +144,13 @@ describe('precisión con las tarjetas de ejemplo (H2.3: ≥ 90 %)', () => {
     expect(porcentaje(malas), `fallan: ${malas.join(', ')}`).toBeGreaterThanOrEqual(90);
   });
 
+  // Regresión: la spec solo exige 90 % en correo, web y teléfono, pero los demás campos no deben empeorar.
+  // Ojo: estas tarjetas se escribieron junto con las reglas; la precisión real se mide con tarjetas reales (T020).
+  test.each(['nombre', 'apellido', 'empresa', 'cargo', 'direccion'] as const)('%s (regresión)', (campo) => {
+    const malas = fallos((e, r) => r[campo] === e[campo]);
+    expect(porcentaje(malas), `fallan: ${malas.join(', ')}`).toBeGreaterThanOrEqual(90);
+  });
+
   test('tipo de teléfono (móvil, trabajo, fax)', () => {
     const malas = fallos((e, r) => JSON.stringify(r.telefonos.map((p) => p.tipo)) === JSON.stringify(e.telefonos.map((p) => p.tipo)));
     expect(porcentaje(malas), `fallan: ${malas.join(', ')}`).toBeGreaterThanOrEqual(80);
