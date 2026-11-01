@@ -13,7 +13,7 @@
 - [x] **T004** [P] Manifest de la PWA, íconos y nombre de la app. (H5.1, H5.2)
 
 ## Fase 2: Lógica sin interfaz (con pruebas primero)
-- [ ] **T005** [P] Reunir 15–20 tarjetas de ejemplo (texto y fotos, con permiso o inventadas) en `tests/fixtures/`. Incluir tarjetas en español y en inglés, teléfonos de varios países y los casos límite de la spec. (RF-10, RF-11)
+- [x] **T005** [P] Reunir 15–20 tarjetas de ejemplo (texto y fotos, con permiso o inventadas) en `tests/fixtures/`. Incluir tarjetas en español y en inglés, teléfonos de varios países y los casos límite de la spec. (RF-10, RF-11) _(Hecho con 19 tarjetas inventadas, solo texto del OCR + altura de línea, en `tests/fixtures/tarjetas.ts`. Las fotos reales se reúnen aparte para T012 y T020.)_
 - [ ] **T006** [P] Pruebas del generador vCard: campos, varios teléfonos, acentos y "ñ", escape de comas y punto y coma, foto en base64, notas con fecha y "Dónde lo conocí". (RF-05, RF-12, RF-13, H4.2, H4.4, H4.5)
 - [ ] **T007** Implementar `vcard.ts` hasta que pasen las pruebas.
 - [ ] **T008** [P] Pruebas del separador con las tarjetas de ejemplo: correo, web y teléfono correctos en ≥ 90 %. (H2.1, H2.3, H2.5)
