@@ -20,10 +20,10 @@
 - [x] **T009** Implementar `separador.ts` hasta que pasen las pruebas.
 
 ## Fase 3: Historia H1 + H2 (foto y lectura)
-- [ ] **T010** `captura.ts`: cámara y galería; mensaje si se niega el permiso. (H1.1, H1.4)
-- [ ] **T011** `preprocesado.ts`: orientación, tamaño, escala de grises; además, versión reducida en JPEG para la foto del contacto. (RF-12)
-- [ ] **T012** `ocr.ts`: Tesseract con archivos propios en `public/tesseract/`, progreso, manejo de "no se encontró texto". (H2.2, H2.4)
-- [ ] **T013** Pantallas Inicio y Leyendo, con "Repetir". (H1.2, H1.3)
+- [x] **T010** `captura.ts`: cámara y galería; mensaje si se niega el permiso. (H1.1, H1.4)
+- [x] **T011** `preprocesado.ts`: orientación, tamaño, escala de grises; además, versión reducida en JPEG para la foto del contacto. (RF-12)
+- [x] **T012** `ocr.ts`: Tesseract con archivos propios en `public/tesseract/`, progreso, manejo de "no se encontró texto". (H2.2, H2.4)
+- [x] **T013** Pantallas Inicio y Leyendo, con "Repetir". (H1.2, H1.3) _(Incluye una pantalla de resultado provisional, de solo lectura, para probar el OCR en el iPhone; T014 la cambia por "Revisar".)_
 
 ## Fase 4: Historias H3 + H4 (revisar y guardar)
 - [ ] **T014** Pantalla Revisar: foto + campos editables, agregar/borrar teléfonos y correos, "Texto sin asignar", campo "Dónde lo conocí". (H3.1–H3.3, H3.5)
