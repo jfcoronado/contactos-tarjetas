@@ -14,7 +14,7 @@ Una aplicación web estática (PWA) que corre completa en Safari del iPhone. Tom
 | Lenguaje | TypeScript | Detecta errores antes de ejecutar; ayuda a quien empieza |
 | Herramienta de build | Vite | Simple, rápida, con plugin PWA |
 | Interfaz | HTML y CSS sin framework | Pocas pantallas; menos dependencias (Constitución V) |
-| OCR | Tesseract.js v5, archivos servidos desde nuestro propio dominio | Corre en el teléfono (Constitución I) y funciona sin internet |
+| OCR | Tesseract.js v7 (solo LSTM, datos `best_int`), archivos copiados de `node_modules` a `public/tesseract/` al construir y servidos desde nuestro propio dominio | Corre en el teléfono (Constitución I) y funciona sin internet |
 | Idiomas OCR | `spa` + `eng` | Decisión 1 de la spec: español e inglés |
 | Teléfonos | Expresión regular propia (8–15 dígitos, con `+`, paréntesis, espacios y guiones) | Reconoce números de cualquier país (decisión 3) y los deja tal como están escritos, sin adivinar el país. Se descartó `libphonenumber-js` (T009): no hacía falta para detectar y pesa en la primera carga (RNF-02); se puede retomar si se quiere dar formato o validar |
 | Modo sin internet | Fuera de la primera versión (decisión 4) | Más adelante: `vite-plugin-pwa`. Mientras tanto, Safari guarda en caché los archivos de idioma |
@@ -102,7 +102,7 @@ Las reglas se prueban con un conjunto de tarjetas de ejemplo (texto ya leído) e
 **Confirmado después:** (1) B funciona igual en una pestaña normal de Safari, sin instalar; (2) el contacto creado conserva la foto, los acentos y la ñ, la coma de la empresa, la dirección con "Piso 4" y las notas en líneas separadas.
 
 ### Foto y notas en el contacto
-- **Foto:** se recorta y reduce la imagen de la tarjeta a unos 600 px de ancho en JPEG (calidad ~0.7), para que el `.vcf` pese menos de ~150 KB, y se incluye en el vCard como `PHOTO;ENCODING=b;TYPE=JPEG:` en base64. iOS la muestra como foto del contacto.
+- **Foto:** se reduce la imagen de la tarjeta a unos 600 px de ancho (sin recortar: la app no detecta los bordes de la tarjeta; se puede agregar después) en JPEG (calidad ~0.7), para que el `.vcf` pese menos de ~150 KB, y se incluye en el vCard como `PHOTO;ENCODING=b;TYPE=JPEG:` en base64. iOS la muestra como foto del contacto.
 - **Notas:** el campo `NOTE` del vCard lleva "Escaneado el DD/MM/AAAA", luego "Dónde lo conocí: …" si se llenó, y luego lo que escriba el usuario.
 
 ### Modo sin internet (versión posterior)

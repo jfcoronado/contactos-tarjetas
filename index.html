@@ -14,7 +14,70 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
-  <main id="app"></main>
+  <main id="app">
+    <!-- Pantalla 1: Inicio (H1.1, H1.4) -->
+    <section id="inicio" class="pantalla">
+      <h1>Contactos desde Tarjetas</h1>
+      <p class="ayuda">Toma una foto de una tarjeta de presentación. El texto se lee en tu teléfono; la foto no sale de él.</p>
+      <div class="acciones">
+        <label class="boton principal">
+          Escanear tarjeta
+          <input id="camara" type="file" accept="image/*" capture="environment" class="oculto">
+        </label>
+        <label class="boton">
+          Elegir de fotos
+          <input id="galeria" type="file" accept="image/*" class="oculto">
+        </label>
+      </div>
+      <p id="aviso-camara" class="aviso" hidden>
+        ¿No se abrió la cámara? Revisa que Safari tenga permiso en <strong>Ajustes → Safari → Cámara</strong>,
+        o usa <strong>Elegir de fotos</strong>.
+      </p>
+    </section>
+
+    <!-- Pantalla 2: Leyendo (H1.2, H1.3, H2.2) -->
+    <section id="leyendo" class="pantalla" hidden>
+      <img id="foto-leyendo" class="foto" alt="Foto de la tarjeta">
+      <p id="estado" class="estado" role="status" aria-live="polite">Leyendo la tarjeta…</p>
+      <progress id="progreso" max="1" value="0"></progress>
+      <div class="acciones">
+        <label class="boton">
+          Repetir
+          <input id="repetir" type="file" accept="image/*" capture="environment" class="oculto">
+        </label>
+      </div>
+    </section>
+
+    <!-- Pantalla 3: Resultado PROVISIONAL (T013). En T014 se cambia por la pantalla "Revisar" editable. -->
+    <section id="resultado" class="pantalla" hidden>
+      <img id="foto-resultado" class="foto" alt="Foto de la tarjeta">
+      <div id="sin-texto" class="aviso" hidden>
+        <p><strong>No encontramos texto en la foto.</strong> Prueba con más luz, sin reflejos y con la tarjeta derecha.</p>
+      </div>
+      <div id="datos">
+        <h2>Datos encontrados</h2>
+        <dl id="campos" class="campos"></dl>
+        <details id="detalle-sin-asignar">
+          <summary>Texto sin asignar</summary>
+          <ul id="sin-asignar"></ul>
+        </details>
+        <details>
+          <summary>Texto leído (todas las líneas)</summary>
+          <ol id="lineas"></ol>
+        </details>
+      </div>
+      <div class="acciones">
+        <label class="boton principal">
+          Escanear otra
+          <input id="otra" type="file" accept="image/*" capture="environment" class="oculto">
+        </label>
+        <label class="boton">
+          Elegir de fotos
+          <input id="otra-galeria" type="file" accept="image/*" class="oculto">
+        </label>
+      </div>
+    </section>
+  </main>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
