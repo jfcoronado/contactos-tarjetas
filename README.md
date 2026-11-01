@@ -4,7 +4,7 @@ Aplicación para iPhone (PWA) que crea contactos automáticamente a partir de fo
 
 ## Estado
 
-Etapa de especificación (Spec-Driven Development). Aún no hay código.
+Etapa de construcción (Spec-Driven Development). La base del proyecto ya está publicada en https://contactos-tarjetas.jfcoronado.workers.dev; avanza según las [tareas](specs/001-escanear-tarjeta/tasks.md).
 
 ## Cómo está organizado (SDD)
 
