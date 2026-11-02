@@ -123,3 +123,6 @@ textarea.campo { resize: vertical; font-family: inherit; }
   font-size: 17px;
 }
 
+#ayuda-instalar { margin: 20px 0; }
+#ayuda-instalar p { margin: 0 0 8px; }
+#ayuda-instalar ol { margin: 0 0 8px; padding-left: 20px; }

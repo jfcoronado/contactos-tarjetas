@@ -34,10 +34,10 @@
 
 ## Fase 4: Historias H3 + H4 (revisar y guardar)
 - [x] **T014** Pantalla Revisar: foto + campos editables, agregar/borrar teléfonos y correos, "Texto sin asignar", campo "Dónde lo conocí". Agregar "Llenar a mano", que T025 no pudo incluir porque aún no hay formulario. (H2.4, H2.6, H3.1–H3.3, H3.5, H7.1)
-- [ ] **T015** Validación: nombre o empresa obligatorio. (H3.4)
-- [ ] **T016** `entrega.ts` con la opción ganadora de T001 (B, descarga con enlace blob) y respaldo (A, compartir). (H4.1)
-- [ ] **T017** Limpiar foto y datos tras guardar; botón "Escanear otra". (H4.3, RF-09)
-- [ ] **T018** Prueba de punta a punta con Playwright y la API simulada: imagen de ejemplo → formulario → vCard generado.
+- [x] **T015** Validación: nombre o empresa obligatorio. (H3.4)
+- [x] **T016** `entrega.ts` con la opción ganadora de T001 (B, descarga con enlace blob) y respaldo (A, compartir). (H4.1)
+- [x] **T017** Limpiar foto y datos tras guardar; botón "Escanear otra". (H4.3, RF-09)
+- [x] **T018** Prueba de punta a punta con Playwright y la API simulada: imagen de ejemplo → formulario → vCard generado.
 
 ## Fase 5: Historia H5 (instalación)
 - [ ] **T019** Ayuda de instalación al abrir en Safari sin instalar. (H5.3)
