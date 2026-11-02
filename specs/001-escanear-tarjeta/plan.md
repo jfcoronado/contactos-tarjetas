@@ -123,6 +123,8 @@ interface Contacto {
 
 **Decisión:** la opción **B** es la principal (menos pasos, abre directo la vista de contacto de iOS). A queda solo como respaldo, p. ej. para enviar la tarjeta por AirDrop o WhatsApp. Para B se usa el enlace blob (B2), que no requiere un archivo en el servidor y mantiene los datos en el teléfono (Constitución I).
 
+**En la app (T016):** "Guardar contacto" activa el enlace blob por código, durante el toque, y la pantalla final conserva un enlace real para abrirlo otra vez. T001 solo probó tocar el enlace directamente.
+
 **Confirmado después:** (1) B funciona igual en una pestaña normal de Safari, sin instalar; (2) el contacto creado conserva la foto, los acentos y la ñ, la coma de la empresa, la dirección con "Piso 4" y las notas en líneas separadas.
 
 ### Foto y notas en el contacto

@@ -61,6 +61,7 @@ h2 { font-size: 20px; margin: 20px 0 8px; }
   -webkit-tap-highlight-color: transparent;
 }
 button.boton { width: 100%; font-family: inherit; }
+a.boton { text-decoration: none; }
 .boton[hidden] { display: none; }
 .boton.principal { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
 .boton:active { opacity: 0.75; }

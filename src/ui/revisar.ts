@@ -1,6 +1,6 @@
 // Pantalla Revisar (T014): la foto y los campos editables (H3). Todo lo leído de la tarjeta
 // se coloca como valor de un campo o con textContent: nunca se interpreta como HTML.
-import type { DatosTarjeta, Telefono, TipoTelefono } from '../contacto';
+import type { Contacto, DatosTarjeta, Telefono, TipoTelefono } from '../contacto';
 
 export interface DatosRevisar {
   foto: string;
@@ -83,6 +83,7 @@ export function mostrarRevisar({ foto, datos, sinTexto }: DatosRevisar): void {
   imagen.src = foto;
   imagen.classList.remove('ampliada');
   obtener('sin-texto').hidden = !sinTexto;
+  obtener('error-validacion').hidden = true;
 
   obtener<HTMLInputElement>('nombre').value = datos?.nombre ?? '';
   obtener<HTMLInputElement>('apellido').value = datos?.apellido ?? '';
@@ -110,4 +111,41 @@ export function mostrarRevisar({ foto, datos, sinTexto }: DatosRevisar): void {
       return item;
     }),
   );
+}
+
+/** Lo que el usuario dejó en el formulario. Las filas vacías se ignoran; el texto sin asignar no se guarda. */
+export function leerFormulario(): Contacto {
+  const valor = (id: string) => obtener<HTMLInputElement | HTMLTextAreaElement>(id).value.trim();
+  const telefonos = [...obtener('telefonos').querySelectorAll('.fila')].flatMap((fila): Telefono[] => {
+    const numero = fila.querySelector('input')?.value.trim() ?? '';
+    const tipo = (fila.querySelector('select')?.value ?? 'otro') as TipoTelefono;
+    return numero ? [{ tipo, numero }] : [];
+  });
+  const correos = [...obtener('correos').querySelectorAll('input')].map((e) => e.value.trim()).filter(Boolean);
+  return {
+    nombre: valor('nombre'),
+    apellido: valor('apellido'),
+    empresa: valor('empresa'),
+    cargo: valor('cargo'),
+    telefonos,
+    correos,
+    sitioWeb: valor('sitio-web'),
+    direccion: valor('direccion'),
+    dondeLoConoci: valor('donde-lo-conoci'),
+    notas: valor('notas'),
+    foto: null, // la foto se agrega aparte, ya codificada, al crear el vCard
+    sinAsignar: [],
+  };
+}
+
+/** Avisa que falta el nombre o la empresa y lleva el cursor al campo (H3.4). */
+export function avisarFaltaNombre(): void {
+  obtener('error-validacion').hidden = false;
+  obtener('nombre').focus();
+}
+
+/** Borra de la pantalla la foto y los datos del contacto terminado (RF-09). */
+export function limpiarRevisar(): void {
+  mostrarRevisar({ foto: '', datos: null, sinTexto: false });
+  obtener('foto-revisar').removeAttribute('src');
 }
