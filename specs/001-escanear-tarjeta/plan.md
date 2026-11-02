@@ -155,5 +155,5 @@ Las pruebas automáticas nunca llaman a la API real: no gastan saldo y no necesi
 | Alguien saca la clave del teléfono o de la página | Límite de gasto en la cuenta; clave solo para esta app; sin scripts de terceros; `Content-Security-Policy` que solo permite llamar a la propia app y a `api.anthropic.com`; textos mostrados con `textContent` |
 | Una tarjeta trae instrucciones dirigidas al modelo | Sin herramientas; respuesta limitada al esquema JSON; instrucción de tratarlas como datos; el usuario revisa todo antes de guardar |
 | iOS borra o separa la clave | Safari y la app instalada pueden guardar datos por separado: se comprueba en T024. Si se pierde, la app la vuelve a pedir |
-| El SDK pesa demasiado en el teléfono | Import dinámico; T025 mide lo que se descarga |
+| El SDK pesa demasiado en el teléfono | Import dinámico. Medido en T025, comprimido: unos 8 KB al abrir la app y unos 80 KB más al leer la primera tarjeta |
 | La foto hace que el `.vcf` sea muy pesado o iOS la ignore | Reducir tamaño; probar en T001 un `.vcf` con foto |

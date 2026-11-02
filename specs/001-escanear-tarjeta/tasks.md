@@ -30,10 +30,10 @@
 - [x] **T023** [P] Pruebas e implementación de `lector.ts`, con la API simulada: petición, validación del JSON, tarjeta sin texto y cada error de la tabla del plan. (H2.1, H2.4, H2.5, H2.6, RF-02)
 - [ ] **T024** [P] `clave.ts` y pantalla Configuración: pedir, guardar, cambiar y borrar la clave, con el aviso de envío a Anthropic. Agregar la `Content-Security-Policy`. Comprobar en el iPhone que la clave se conserva, en Safari y como app instalada. (H7.1–H7.4, RF-14, RF-15)
 - [ ] **T025** Conectar la lectura al flujo: JPEG a color en `preprocesado.ts`, barra indeterminada, mensajes de error con reintentar o llenar a mano. Medir lo que descarga el teléfono. (H1.2, H2.2, H2.6, RNF-02)
-- [ ] **T026** Quitar Tesseract.js, sus datos de idioma, `scripts/copiar-tesseract.mjs`, `ocr.ts`, `separador.ts` y sus pruebas. Conservar las tarjetas de ejemplo solo si `vcard.test.ts` las sigue usando. Actualizar las pruebas e2e con la API simulada y la frase del README sobre el reconocimiento. (Constitución V)
+- [ ] **T026** Quitar Tesseract.js, sus datos de idioma, `scripts/copiar-tesseract.mjs`, `ocr.ts`, `separador.ts` y sus pruebas. Conservar las tarjetas de ejemplo solo si `vcard.test.ts` las sigue usando. Actualizar las pruebas e2e con la API simulada y la frase del README sobre el reconocimiento. Quitar de `public/_headers` lo que solo necesita Tesseract (`'wasm-unsafe-eval'` y `worker-src`). (Constitución V)
 
 ## Fase 4: Historias H3 + H4 (revisar y guardar)
-- [ ] **T014** Pantalla Revisar: foto + campos editables, agregar/borrar teléfonos y correos, "Texto sin asignar", campo "Dónde lo conocí". (H3.1–H3.3, H3.5)
+- [ ] **T014** Pantalla Revisar: foto + campos editables, agregar/borrar teléfonos y correos, "Texto sin asignar", campo "Dónde lo conocí". Agregar "Llenar a mano", que T025 no pudo incluir porque aún no hay formulario. (H2.4, H2.6, H3.1–H3.3, H3.5, H7.1)
 - [ ] **T015** Validación: nombre o empresa obligatorio. (H3.4)
 - [ ] **T016** `entrega.ts` con la opción ganadora de T001 (B, descarga con enlace blob) y respaldo (A, compartir). (H4.1)
 - [ ] **T017** Limpiar foto y datos tras guardar; botón "Escanear otra". (H4.3, RF-09)

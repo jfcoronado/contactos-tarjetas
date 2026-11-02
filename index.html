@@ -18,7 +18,7 @@
     <!-- Pantalla 1: Inicio (H1.1, H1.4) -->
     <section id="inicio" class="pantalla">
       <h1>Contactos desde Tarjetas</h1>
-      <p class="ayuda">Toma una foto de una tarjeta de presentación. El texto se lee en tu teléfono; la foto no sale de él.</p>
+      <p class="ayuda">Toma una foto de una tarjeta de presentación. Para leerla, la foto se envía a Anthropic, la empresa de la IA Claude.</p>
       <div class="acciones">
         <label class="boton principal">
           Escanear tarjeta
@@ -33,14 +33,48 @@
         ¿No se abrió la cámara? Revisa que Safari tenga permiso en <strong>Ajustes → Safari → Cámara</strong>,
         o usa <strong>Elegir de fotos</strong>.
       </p>
+      <button id="abrir-configuracion" type="button" class="boton">Configuración</button>
+    </section>
+
+    <!-- Pantalla Configuración (H7) -->
+    <section id="configuracion" class="pantalla" hidden>
+      <h1>Configuración</h1>
+      <p id="aviso-falta-clave" class="aviso" hidden>Para leer esta tarjeta hace falta tu clave. Al guardarla, la app sigue con la foto que elegiste.</p>
+      <h2>Qué se envía</h2>
+      <p>
+        Para leer una tarjeta, su foto se envía directo desde este teléfono a <strong>Anthropic</strong>, la empresa de la IA Claude.
+        No se envía ningún otro dato.
+      </p>
+      <p class="ayuda">
+        Anthropic no usa estas fotos para entrenar sus modelos y las borra en un plazo de 30 días, salvo excepciones como cumplir la ley.
+        <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" target="_blank" rel="noopener noreferrer">Ver su política</a>.
+      </p>
+      <h2>Tu clave</h2>
+      <p id="estado-clave" role="status" aria-live="polite"></p>
+      <label for="clave">Clave de la API de Anthropic</label>
+      <input id="clave" class="campo" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <div class="acciones">
+        <button id="guardar-clave" type="button" class="boton principal">Guardar clave</button>
+        <button id="borrar-clave" type="button" class="boton" hidden>Borrar clave</button>
+        <button id="volver-configuracion" type="button" class="boton">Volver</button>
+      </div>
+      <h2>Cómo conseguir una clave</h2>
+      <ol>
+        <li>Crea una cuenta en la <a href="https://platform.claude.com/" target="_blank" rel="noopener noreferrer">Consola de Anthropic</a> y carga un saldo pequeño.</li>
+        <li>Pon un límite de gasto.</li>
+        <li>Crea una clave solo para esta app, cópiala y pégala arriba.</li>
+      </ol>
+      <p class="ayuda">La clave se guarda solo en este teléfono. Cada lectura se cobra a tu cuenta, menos de un centavo de dólar por tarjeta.</p>
     </section>
 
     <!-- Pantalla 2: Leyendo (H1.2, H1.3, H2.2) -->
     <section id="leyendo" class="pantalla" hidden>
       <img id="foto-leyendo" class="foto" alt="Foto de la tarjeta">
       <p id="estado" class="estado" role="status" aria-live="polite">Leyendo la tarjeta…</p>
-      <progress id="progreso" max="1" value="0"></progress>
+      <progress id="progreso"></progress>
       <div class="acciones">
+        <button id="reintentar" type="button" class="boton principal" hidden>Reintentar</button>
+        <button id="ir-configuracion" type="button" class="boton" hidden>Abrir Configuración</button>
         <label class="boton">
           Repetir
           <input id="repetir" type="file" accept="image/*" capture="environment" class="oculto">
@@ -60,10 +94,6 @@
         <details id="detalle-sin-asignar">
           <summary>Texto sin asignar</summary>
           <ul id="sin-asignar"></ul>
-        </details>
-        <details>
-          <summary>Texto leído (todas las líneas)</summary>
-          <ol id="lineas"></ol>
         </details>
       </div>
       <div class="acciones">
