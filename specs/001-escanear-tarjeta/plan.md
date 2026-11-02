@@ -86,7 +86,8 @@ interface Contacto {
 |---|---|---|
 | Sin internet o tiempo agotado | `APIConnectionError` | Sin conexión; reintentar o llenar a mano |
 | Clave inválida | `AuthenticationError` (401) | Revisa tu clave; abre Configuración |
-| Sin saldo o límite de gasto alcanzado | Se confirma el código exacto en T023 | Revisa tu saldo en la Consola |
+| Sin saldo o límite de gasto alcanzado | `402`; `400` con "You have reached your specified…"; `429` con `enforced_spend_limit_reached`, según la [documentación](https://platform.claude.com/docs/en/api/rate-limits). Para el saldo agotado se supone `402` o `400` con "credit balance": la documentación no lo aclara y falta verlo en real | Revisa tu saldo en la Consola |
+| La API rechaza la petición por otro motivo | Otro `400` o `4xx` | Toma otra foto o llena a mano |
 | Demasiadas llamadas o servicio saturado | `RateLimitError` (429), `InternalServerError` (5xx) | Reintentar en un momento |
 | El modelo no responde o la respuesta queda cortada | `stop_reason` igual a `refusal` o `max_tokens`, o JSON inválido. Con `max_tokens` se reintenta una vez sola antes de avisar | Reintentar o llenar a mano |
 
