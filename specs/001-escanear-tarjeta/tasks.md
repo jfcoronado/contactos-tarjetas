@@ -33,7 +33,7 @@
 - [x] **T026** Quitar Tesseract.js, sus datos de idioma, `scripts/copiar-tesseract.mjs`, `ocr.ts`, `separador.ts` y sus pruebas. Conservar las tarjetas de ejemplo solo si `vcard.test.ts` las sigue usando. Actualizar las pruebas e2e con la API simulada y la frase del README sobre el reconocimiento. Quitar de `public/_headers` lo que solo necesita Tesseract (`'wasm-unsafe-eval'` y `worker-src`). (Constitución V)
 
 ## Fase 4: Historias H3 + H4 (revisar y guardar)
-- [ ] **T014** Pantalla Revisar: foto + campos editables, agregar/borrar teléfonos y correos, "Texto sin asignar", campo "Dónde lo conocí". Agregar "Llenar a mano", que T025 no pudo incluir porque aún no hay formulario. (H2.4, H2.6, H3.1–H3.3, H3.5, H7.1)
+- [x] **T014** Pantalla Revisar: foto + campos editables, agregar/borrar teléfonos y correos, "Texto sin asignar", campo "Dónde lo conocí". Agregar "Llenar a mano", que T025 no pudo incluir porque aún no hay formulario. (H2.4, H2.6, H3.1–H3.3, H3.5, H7.1)
 - [ ] **T015** Validación: nombre o empresa obligatorio. (H3.4)
 - [ ] **T016** `entrega.ts` con la opción ganadora de T001 (B, descarga con enlace blob) y respaldo (A, compartir). (H4.1)
 - [ ] **T017** Limpiar foto y datos tras guardar; botón "Escanear otra". (H4.3, RF-09)

@@ -125,7 +125,9 @@
         <label for="notas">Notas</label>
         <textarea id="notas" class="campo" rows="3"></textarea>
       </div>
+      <p id="error-validacion" class="aviso" role="alert" hidden>Escribe al menos el nombre o la empresa para guardar el contacto.</p>
       <div class="acciones">
+        <button id="guardar-contacto" type="button" class="boton principal">Guardar contacto</button>
         <label class="boton">
           Repetir foto
           <input id="otra" type="file" accept="image/*" capture="environment" class="oculto">
@@ -135,6 +137,27 @@
           <input id="otra-galeria" type="file" accept="image/*" class="oculto">
         </label>
       </div>
+    </section>
+
+    <!-- Pantalla 4: Contacto listo (H4.3). El enlace real es el que probó T001; sirve de respaldo. -->
+    <section id="listo" class="pantalla" hidden>
+      <h1>Contacto listo</h1>
+      <p>iOS abre la tarjeta del contacto: toca <strong>Crear contacto nuevo</strong> para guardarlo en Contactos.</p>
+      <div class="acciones">
+        <label class="boton principal">
+          Escanear otra
+          <input id="siguiente" type="file" accept="image/*" capture="environment" class="oculto">
+        </label>
+        <label class="boton">
+          Elegir de fotos
+          <input id="siguiente-galeria" type="file" accept="image/*" class="oculto">
+        </label>
+        <a id="abrir-contacto" class="boton">Abrir contacto otra vez</a>
+        <button id="compartir-contacto" type="button" class="boton" hidden>Compartir</button>
+        <button id="volver-editar" type="button" class="boton">Volver a editar</button>
+        <button id="terminar" type="button" class="boton">Terminar</button>
+      </div>
+      <p id="estado-listo" class="ayuda" role="status" aria-live="polite"></p>
     </section>
   </main>
   <script type="module" src="/src/main.ts"></script>

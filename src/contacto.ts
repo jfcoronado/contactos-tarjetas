@@ -25,3 +25,8 @@ export type DatosTarjeta = Pick<
   Contacto,
   'nombre' | 'apellido' | 'empresa' | 'cargo' | 'telefonos' | 'correos' | 'sitioWeb' | 'direccion' | 'sinAsignar'
 >;
+
+/** Para guardar hace falta al menos el nombre o la empresa (H3.4). */
+export function tieneNombreOEmpresa(c: Pick<Contacto, 'nombre' | 'empresa'>): boolean {
+  return c.nombre.trim() !== '' || c.empresa.trim() !== '';
+}
