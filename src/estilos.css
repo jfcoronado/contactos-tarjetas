@@ -102,10 +102,23 @@ a { color: var(--acento); }
 .estado { margin: 16px 0 8px; font-weight: 600; }
 progress { width: 100%; height: 10px; accent-color: var(--acento); }
 
-.campos { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 0; }
-.campos dt { color: var(--suave); }
-.campos dd { margin: 0; overflow-wrap: anywhere; }
+.foto.ampliada { max-height: none; }
 
-details { margin-top: 12px; }
-summary { cursor: pointer; color: var(--acento); }
-details ul, details ol { padding-left: 20px; overflow-wrap: anywhere; }
+.formulario label { display: block; margin-top: 14px; }
+.formulario h2 { margin-top: 24px; }
+.formulario #seccion-sin-asignar ul { padding-left: 20px; overflow-wrap: anywhere; }
+textarea.campo { resize: vertical; font-family: inherit; }
+
+.fila { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.fila .campo { margin-top: 0; min-width: 0; flex: 1; }
+.fila .tipo-telefono { flex: 0 0 auto; width: 104px; }
+.borrar {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-size: 17px;
+}
+
