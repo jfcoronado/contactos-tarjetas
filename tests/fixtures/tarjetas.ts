@@ -1,16 +1,18 @@
-// Tarjetas de ejemplo para probar el separador de campos (T008) y el generador de vCard (T006).
+// Tarjetas de ejemplo para probar el generador de vCard (T006).
 //
 // Todas son INVENTADAS: nombres, empresas, teléfonos, correos y direcciones son ficticios y
 // cualquier parecido con personas o negocios reales es coincidencia.
 //
-// Cada tarjeta trae `lineas` (lo que devolvería el OCR: texto + altura aproximada en píxeles,
-// donde el texto más grande suele ser el nombre) y `esperado` (lo que el separador debería sacar).
+// Cada tarjeta trae `lineas` (su texto, con la altura aproximada en píxeles) y `esperado` (sus datos,
+// ya repartidos en los campos del contacto).
 // `esperado.telefonos[].numero`, `correos` y `sitioWeb` van tal como están escritos en la tarjeta,
 // sin la etiqueta ("Cel.", "Tel:"). Varias direcciones se unen con "\n".
-// Las pruebas del 90 % (H2.3) miden correo, sitio web y teléfono; el resto es informativo.
-import type { Contacto, LineaOcr } from '../../src/contacto';
+import type { Contacto } from '../../src/contacto';
 
-export type { LineaOcr };
+export interface LineaOcr {
+  texto: string;
+  altura: number;
+}
 
 export type EsperadoTarjeta = Pick<
   Contacto,
