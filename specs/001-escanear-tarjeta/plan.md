@@ -15,7 +15,7 @@ Una aplicación web estática (PWA) para Safari del iPhone. Toma la foto con la 
 | Herramienta de build | Vite | Simple, rápida, con plugin PWA |
 | Interfaz | HTML y CSS sin framework | Pocas pantallas; menos dependencias (Constitución V) |
 | Lectura | API de Claude (Anthropic), con el SDK oficial `@anthropic-ai/sdk` cargado con import dinámico | Lee fotos reales y además reparte los campos, así que reemplaza a Tesseract.js y al separador por reglas (decisión 7). El import dinámico evita pesar en la primera carga (RNF-02) |
-| Modelo | `claude-opus-5-5` para empezar; T022 lo compara con `claude-haiku-5-5` y se elige con tarjetas reales | Si Haiku lee igual de bien, cuesta unas 35 veces menos |
+| Modelo | `claude-haiku-5-5`, elegido con la prueba T022 (falta aclarar un error, ver "Resultado de la prueba T022") | Acertó lo mismo que Opus en lo medido, cuesta unas 37 veces menos y fue el único que se mantuvo bajo los 10 s (RNF-01) |
 | Respuesta | JSON con esquema (`output_config.format`), sin herramientas | Da campos ya separados y el modelo no puede ejecutar acciones |
 | Clave | `localStorage` del teléfono; el usuario la escribe en la app | Un sitio estático no puede esconder una clave en su código (Constitución I) |
 | Modo sin internet | Fuera de la primera versión (decisión 4) | Más adelante: `vite-plugin-pwa`; la lectura seguirá necesitando conexión (H6) |
@@ -25,8 +25,8 @@ Una aplicación web estática (PWA) para Safari del iPhone. Toma la foto con la 
 
 ## Cumplimiento de la constitución
 - **I. Privacidad:** la foto va directo del teléfono a la API de Claude y a nadie más; volver a dibujarla en `<canvas>` quita los metadatos EXIF, como la ubicación. La clave solo vive en el teléfono. Ver "Política de datos del servicio". ✔
-- **II. Sin costos fijos:** Cloudflare gratis, librerías de código abierto y la API de pago por uso. La cuenta de la API permite poner un límite de gasto: se verifica al crearla en T022. ⏳
-- **III. Safari iOS:** las APIs usadas (input de cámara, Web Share, `fetch`) existen en iOS 17. La llamada real desde el iPhone se comprueba en T022. ⏳
+- **II. Sin costos fijos:** Cloudflare gratis, librerías de código abierto y la API de pago por uso. La cuenta de la API tiene un límite de gasto de 20 USD, puesto por Jose en la Consola. ✔
+- **III. Safari iOS:** las APIs usadas (input de cámara, Web Share, `fetch`) existen en iOS 17. La llamada real desde el iPhone funcionó en T022. ✔
 - **IV. Revisión del usuario:** el formulario siempre aparece antes de guardar, e iOS pide confirmación. ✔
 - **V. Simple:** sin framework de interfaz; cuatro pantallas. Se eliminan Tesseract.js y el separador. ✔
 - **VI. SDD:** cada tarea apunta a un criterio de aceptación. ✔
@@ -88,19 +88,25 @@ interface Contacto {
 | Clave inválida | `AuthenticationError` (401) | Revisa tu clave; abre Configuración |
 | Sin saldo o límite de gasto alcanzado | Se confirma el código exacto en T023 | Revisa tu saldo en la Consola |
 | Demasiadas llamadas o servicio saturado | `RateLimitError` (429), `InternalServerError` (5xx) | Reintentar en un momento |
-| El modelo no responde o la respuesta queda cortada | `stop_reason` igual a `refusal` o `max_tokens`, o JSON inválido | Reintentar o llenar a mano |
+| El modelo no responde o la respuesta queda cortada | `stop_reason` igual a `refusal` o `max_tokens`, o JSON inválido. Con `max_tokens` se reintenta una vez sola antes de avisar | Reintentar o llenar a mano |
 
 ### Política de datos del servicio (consultada el 2026-11-02)
 - **Entrenamiento:** por defecto, Anthropic no usa las entradas y salidas de la API para entrenar sus modelos, salvo que se le envíen comentarios o errores, o se acepte expresamente. La app no envía comentarios. ([fuente](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training))
 - **Conservación:** las borra de sus sistemas en un plazo de 30 días. Hay excepciones, como cumplir la ley; si una lectura se marca por infringir su política de uso, puede conservarla hasta 2 años. ([fuente](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data))
 
-### Costo estimado por tarjeta
-Una imagen cuesta ⌈ancho/28⌉ × ⌈alto/28⌉ tokens ([fuente](https://platform.claude.com/docs/en/build-with-claude/vision)). Con 1568 × 1045 px son 2128 tokens. Se suponen unos 300 tokens de instrucciones y 200 de respuesta. T022 mide el costo real.
-
-| Modelo | Entrada / salida por millón de tokens | Costo por tarjeta |
+### Resultado de la prueba T022 (2026-11-02, iPhone de Jose, 10 tarjetas reales)
+| | `claude-opus-5-5` | `claude-haiku-5-5` |
 |---|---|---|
-| `claude-opus-5-5` | 4 / 20 USD | ~1.4 centavos de dólar |
-| `claude-haiku-5-5` | 0.10 / 0.50 USD | ~0.04 centavos de dólar |
+| Lecturas con error | 0 de 10 | 1 de 10: respuesta cortada al llegar a `max_tokens` (1024); causa por aclarar |
+| Correo, web y teléfono bien | 10 de 10 | 9 de 9 leídas |
+| Tiempo promedio / máximo | 7.9 s / 11.5 s | 4.9 s / 6.8 s |
+| Tokens promedio de entrada / salida | 3303 / 480 | 3303 / 558 |
+| Precio por millón de tokens, entrada / salida | 4 / 20 USD | 0.10 / 0.50 USD |
+| Costo por tarjeta | 2.28 centavos de dólar | 0.061 centavos de dólar |
+
+**Decisión:** `claude-haiku-5-5` con `max_tokens` en 2048. Con ese límite, Haiku leyó la tarjeta que se había cortado; no se sabe si necesitaba más espacio o fue un fallo intermitente, así que la app reintenta una vez si la respuesta se corta. La llamada desde el iPhone funciona con el SDK.
+
+**Sin medir:** los campos a corregir no se anotaron, así que no hay datos de nombre, apellido, empresa, cargo ni dirección. T020 los mide (objetivo de la spec: corregir uno o dos campos como mucho).
 
 ### Entrega del contacto a iOS (punto de riesgo)
 - **Opción A (preferida):** `navigator.share({ files: [archivo.vcf] })`. iOS abre la hoja de compartir y la vista de contacto.
