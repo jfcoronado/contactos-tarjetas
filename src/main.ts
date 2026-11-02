@@ -3,6 +3,7 @@ import { escucharCaptura } from './captura';
 import { leerClave } from './clave';
 import { tieneNombreOEmpresa } from './contacto';
 import { compartir, crearArchivo, descargar, nombreArchivo, puedeCompartir } from './entrega';
+import { iniciarAyudaInstalacion } from './instalacion';
 import { FalloLectura, hayDatos, leerTarjeta, prepararLector } from './lector';
 import { prepararImagen } from './preprocesado';
 import { iniciarConfiguracion } from './ui/configuracion';
@@ -225,3 +226,5 @@ $('compartir-contacto').addEventListener('click', () => {
     $('estado-listo').textContent = 'No se pudo compartir. Usa "Abrir contacto otra vez".';
   });
 });
+
+iniciarAyudaInstalacion($('ayuda-instalar'), $('cerrar-ayuda'));
