@@ -35,7 +35,8 @@ const vcard = (page: Page) =>
 async function guardar(page: Page): Promise<string> {
   const [descarga] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Guardar contacto' }).click()]);
   await expect(page.locator('#listo')).toBeVisible();
-  return descarga.suggestedFilename();
+  // WebKit en Linux sugiere "Ana_Peña.vcf" para "Ana Peña.vcf"; el atributo exacto se revisa en el enlace.
+  return descarga.suggestedFilename().replaceAll('_', ' ');
 }
 
 test('sin nombre ni empresa pide al menos uno y no crea nada (H3.4)', async ({ page }) => {
