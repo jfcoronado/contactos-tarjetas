@@ -17,7 +17,7 @@ export interface Contacto {
   dondeLoConoci: string;
   notas: string;
   foto: Blob | null; // foto de la tarjeta, reducida, para el contacto
-  sinAsignar: string[]; // líneas que el separador no pudo clasificar
+  sinAsignar: string[]; // texto de la tarjeta que no encajó en ningún campo
 }
 
 /** Lo que se obtiene al leer una tarjeta; el resto del contacto lo agrega el usuario o la app. */
@@ -25,9 +25,3 @@ export type DatosTarjeta = Pick<
   Contacto,
   'nombre' | 'apellido' | 'empresa' | 'cargo' | 'telefonos' | 'correos' | 'sitioWeb' | 'direccion' | 'sinAsignar'
 >;
-
-/** Una línea de texto que devolvió el OCR, con su altura aproximada en píxeles (el nombre suele ser lo más grande). */
-export interface LineaOcr {
-  texto: string;
-  altura: number;
-}

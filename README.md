@@ -1,6 +1,6 @@
 # Contactos desde Tarjetas
 
-Aplicación para iPhone (PWA) que crea contactos automáticamente a partir de fotos de tarjetas de presentación. Todo el reconocimiento se hace en el teléfono.
+Aplicación para iPhone (PWA) que crea contactos automáticamente a partir de fotos de tarjetas de presentación. Para leer cada tarjeta, la foto se envía directo desde el teléfono a la API de Claude (Anthropic), con una clave propia que se guarda solo en el teléfono y se paga por uso.
 
 ## Estado
 

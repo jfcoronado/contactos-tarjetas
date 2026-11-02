@@ -5,7 +5,7 @@ export interface EventosCaptura {
   alElegir: (archivo: File) => void;
   /** El usuario cerró la cámara o la galería sin elegir nada (o iOS no la dejó abrir). */
   alCancelar?: () => void;
-  /** Se tocó el botón: sirve para empezar a preparar el OCR mientras se toma la foto. */
+  /** Se tocó el botón: sirve para empezar a preparar el lector mientras se toma la foto. */
   alAbrir?: () => void;
 }
 
