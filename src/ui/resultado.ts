@@ -1,20 +1,18 @@
-// Pantalla de resultado PROVISIONAL (T013): muestra lo que se leyó para poder probar el OCR en el iPhone.
+// Pantalla de resultado PROVISIONAL (T013): muestra lo que se leyó para poder probar la lectura en el iPhone.
 // En T014 se reemplaza por la pantalla "Revisar" con campos editables.
-import type { LineaOcr } from '../contacto';
-import type { Separado } from '../separador';
+import type { DatosTarjeta } from '../contacto';
 
 export interface DatosResultado {
   foto: string;
-  lineas: LineaOcr[];
   /** null cuando no se encontró texto (H2.4). */
-  contacto: Separado | null;
+  contacto: DatosTarjeta | null;
 }
 
 const ETIQUETAS_TELEFONO = { movil: 'Móvil', trabajo: 'Trabajo', fax: 'Fax', otro: 'Teléfono' } as const;
 
 function elemento<K extends keyof HTMLElementTagNameMap>(etiqueta: K, texto: string): HTMLElementTagNameMap[K] {
   const el = document.createElement(etiqueta);
-  el.textContent = texto; // siempre textContent: el texto viene del OCR y no debe interpretarse como HTML
+  el.textContent = texto; // siempre textContent: el texto viene de la tarjeta y no debe interpretarse como HTML
   return el;
 }
 
@@ -24,7 +22,7 @@ function obtener<T extends HTMLElement>(id: string): T {
   return el as T;
 }
 
-export function mostrarResultado({ foto, lineas, contacto }: DatosResultado): void {
+export function mostrarResultado({ foto, contacto }: DatosResultado): void {
   obtener<HTMLImageElement>('foto-resultado').src = foto;
   obtener('sin-texto').hidden = contacto !== null;
   obtener('datos').hidden = contacto === null;
@@ -51,5 +49,4 @@ export function mostrarResultado({ foto, lineas, contacto }: DatosResultado): vo
   const sinAsignar = contacto?.sinAsignar ?? [];
   obtener('detalle-sin-asignar').hidden = sinAsignar.length === 0;
   obtener('sin-asignar').replaceChildren(...sinAsignar.map((t) => elemento('li', t)));
-  obtener('lineas').replaceChildren(...lineas.map((l) => elemento('li', `${l.texto}  (altura ${Math.round(l.altura)})`)));
 }

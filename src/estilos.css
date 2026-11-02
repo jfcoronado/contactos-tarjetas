@@ -60,11 +60,27 @@ h2 { font-size: 20px; margin: 20px 0 8px; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+button.boton { width: 100%; font-family: inherit; }
+.boton[hidden] { display: none; }
 .boton.principal { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
 .boton:active { opacity: 0.75; }
 
 /* Oculto a la vista pero accesible para el label y las pruebas. */
 .oculto { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
+
+.campo {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--fondo);
+  color: var(--texto);
+  font-size: 17px; /* con menos de 16 px, iOS acerca la página al enfocar */
+}
+
+a { color: var(--acento); }
 
 .aviso {
   background: var(--aviso);

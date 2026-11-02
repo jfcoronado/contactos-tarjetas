@@ -70,6 +70,11 @@ export interface OpcionesLector {
   fetch?: typeof globalThis.fetch;
 }
 
+/** Descarga el SDK por adelantado para ganar tiempo. Si falla, leerTarjeta lo intenta otra vez y avisa. */
+export function prepararLector(): void {
+  void import('@anthropic-ai/sdk').catch(() => undefined);
+}
+
 /** Sin nada de texto en ningún campo, se considera que no se reconoció la tarjeta (H2.4). */
 export function hayDatos(d: DatosTarjeta): boolean {
   return [d.nombre, d.apellido, d.empresa, d.cargo, d.sitioWeb, d.direccion].some(Boolean) ||

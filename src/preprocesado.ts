@@ -1,8 +1,10 @@
-// Preprocesado de la foto (T011): orientación, tamaño y escala de grises para el OCR,
-// y una versión pequeña en JPEG para la foto del contacto (RF-12).
+// Preprocesado de la foto (T011, T025): orientación y tamaño. Crea un JPEG para enviar a leer
+// y una versión más pequeña para la foto del contacto (RF-12).
+// Al redibujar la foto se pierden sus metadatos, como la ubicación: no salen del teléfono (Constitución I).
 
-/** Lado más largo de la imagen que se manda al OCR: suficiente para leer letra chica sin gastar memoria. */
-export const LADO_MAXIMO_OCR = 2000;
+/** Lado más largo de la imagen que se envía a leer: el tamaño usado en la prueba T022. */
+export const LADO_MAXIMO_LECTURA = 1568;
+export const CALIDAD_LECTURA = 0.85;
 /** Ancho de la foto del contacto: con calidad 0.7 el .vcf queda en unas decenas de KB. */
 export const ANCHO_FOTO = 600;
 export const CALIDAD_FOTO = 0.7;
@@ -13,19 +15,9 @@ export function medidas(ancho: number, alto: number, maximo: number): { ancho: n
   return { ancho: Math.max(1, Math.round(ancho * escala)), alto: Math.max(1, Math.round(alto * escala)) };
 }
 
-/** Convierte píxeles RGBA a escala de grises (luminancia), en el mismo arreglo. */
-export function aGrises(datos: Uint8ClampedArray): void {
-  for (let i = 0; i < datos.length; i += 4) {
-    const gris = Math.round(0.299 * (datos[i] ?? 0) + 0.587 * (datos[i + 1] ?? 0) + 0.114 * (datos[i + 2] ?? 0));
-    datos[i] = gris;
-    datos[i + 1] = gris;
-    datos[i + 2] = gris;
-  }
-}
-
 export interface ImagenPreparada {
-  /** Imagen en grises y de tamaño moderado, lista para Tesseract. */
-  paraOcr: HTMLCanvasElement;
+  /** JPEG en base64, listo para enviar a leer. */
+  paraLeer: string;
   /** JPEG reducido para la foto del contacto. */
   foto: Blob;
 }
@@ -73,18 +65,13 @@ function aJpeg(lienzo: HTMLCanvasElement): Promise<Blob> {
 export async function prepararImagen(archivo: Blob): Promise<ImagenPreparada> {
   const imagen = await decodificar(archivo);
   try {
-    const paraOcr = dibujar(imagen, LADO_MAXIMO_OCR);
-    const ctx = paraOcr.getContext('2d');
-    if (ctx) {
-      const pixeles = ctx.getImageData(0, 0, paraOcr.width, paraOcr.height);
-      aGrises(pixeles.data);
-      ctx.putImageData(pixeles, 0, 0);
-    }
+    const paraLeer = dibujar(imagen, LADO_MAXIMO_LECTURA).toDataURL('image/jpeg', CALIDAD_LECTURA).split(',')[1];
+    if (!paraLeer) throw new Error('No se pudo crear la foto.');
     const ancho = 'naturalWidth' in imagen ? imagen.naturalWidth : imagen.width;
     const alto = 'naturalHeight' in imagen ? imagen.naturalHeight : imagen.height;
     // La foto del contacto se limita por ancho (600 px), sin pasar de ese tamaño en el lado largo.
     const foto = await aJpeg(dibujar(imagen, Math.max(ANCHO_FOTO, Math.round((ANCHO_FOTO * Math.max(ancho, alto)) / ancho))));
-    return { paraOcr, foto };
+    return { paraLeer, foto };
   } finally {
     if ('close' in imagen) imagen.close();
   }
