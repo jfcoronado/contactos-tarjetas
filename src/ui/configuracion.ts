@@ -11,17 +11,20 @@ export interface EventosConfiguracion {
   alVolver: () => void;
   /** Se guardó una clave: si había una foto esperando, se puede leer. */
   alGuardar: () => void;
+  /** El usuario prefiere no poner la clave y escribir los datos de la foto elegida (H7.1). */
+  alLlenarAMano: () => void;
 }
 
 /**
  * Conecta los botones y devuelve la función que actualiza la pantalla antes de mostrarla.
  * Con `faltaClave`, explica que hace falta para leer la foto recién elegida (H7.1).
  */
-export function iniciarConfiguracion({ alVolver, alGuardar }: EventosConfiguracion): (faltaClave: boolean) => void {
+export function iniciarConfiguracion({ alVolver, alGuardar, alLlenarAMano }: EventosConfiguracion): (faltaClave: boolean) => void {
   const entrada = obtener<HTMLInputElement>('clave');
   const estado = obtener('estado-clave');
   const borrar = obtener<HTMLButtonElement>('borrar-clave');
   const avisoFalta = obtener('aviso-falta-clave');
+  const llenar = obtener<HTMLButtonElement>('llenar-sin-clave');
 
   const actualizar = (mensaje?: string) => {
     const hayClave = leerClave() !== '';
@@ -40,6 +43,7 @@ export function iniciarConfiguracion({ alVolver, alGuardar }: EventosConfiguraci
     actualizar(guardada ? 'Clave guardada en este teléfono.' : 'No se pudo guardar la clave. Revisa que Safari no esté en navegación privada.');
     if (guardada) {
       avisoFalta.hidden = true;
+      llenar.hidden = true;
       alGuardar();
     }
   });
@@ -49,6 +53,11 @@ export function iniciarConfiguracion({ alVolver, alGuardar }: EventosConfiguraci
     actualizar('Clave borrada de este teléfono.');
   });
 
+  llenar.addEventListener('click', () => {
+    entrada.value = '';
+    alLlenarAMano();
+  });
+
   obtener('volver-configuracion').addEventListener('click', () => {
     entrada.value = '';
     alVolver();
@@ -56,6 +65,7 @@ export function iniciarConfiguracion({ alVolver, alGuardar }: EventosConfiguraci
 
   return (faltaClave) => {
     avisoFalta.hidden = !faltaClave;
+    llenar.hidden = !faltaClave;
     actualizar();
   };
 }
