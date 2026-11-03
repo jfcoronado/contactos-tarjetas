@@ -40,11 +40,11 @@
 - [x] **T018** Prueba de punta a punta con Playwright y la API simulada: imagen de ejemplo → formulario → vCard generado.
 
 ## Fase 5: Historia H5 (instalación)
-- [ ] **T019** Ayuda de instalación al abrir en Safari sin instalar. (H5.3)
+- [x] **T019** Ayuda de instalación al abrir en Safari sin instalar. (H5.3)
 
 ## Fase 6: Verificación final
-- [ ] **T020** Prueba manual en iPhone con 10 tarjetas reales; medir tiempo (< 30 s), precisión y costo por tarjeta. Anotar resultados. (H2.3, RNF-04)
-- [ ] **T021** Actualizar el README con la dirección de la app y cómo instalarla.
+- [ ] **T020** Prueba manual en iPhone con 10 tarjetas reales; medir tiempo (< 30 s), precisión y costo por tarjeta. Anotar resultados. (H2.3, RNF-04) _(Pospuesta por decisión de Jose el 2026-11-03: no se hizo la medición.)_
+- [x] **T021** Actualizar el README con la dirección de la app y cómo instalarla.
 
 ## Versión posterior (no se hace ahora)
 - [ ] **T-OFF-1** Service worker con `vite-plugin-pwa`: guardar la app para llenar los campos a mano sin conexión. (H6.1, RF-08)

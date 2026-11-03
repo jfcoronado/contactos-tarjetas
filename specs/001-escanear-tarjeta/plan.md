@@ -107,7 +107,7 @@ interface Contacto {
 
 **Decisión:** `claude-haiku-5-5` con `max_tokens` en 2048. Con ese límite, Haiku leyó la tarjeta que se había cortado; no se sabe si necesitaba más espacio o fue un fallo intermitente, así que la app reintenta una vez si la respuesta se corta. La llamada desde el iPhone funciona con el SDK.
 
-**Sin medir:** los campos a corregir no se anotaron, así que no hay datos de nombre, apellido, empresa, cargo ni dirección. T020 los mide (objetivo de la spec: corregir uno o dos campos como mucho).
+**Sin medir:** los campos a corregir no se anotaron, así que no hay datos de nombre, apellido, empresa, cargo ni dirección. T020 iba a medirlos (objetivo de la spec: corregir uno o dos campos como mucho), pero se pospuso el 2026-11-03, así que siguen sin medir, igual que el tiempo total por tarjeta (< 30 s).
 
 ### Entrega del contacto a iOS (punto de riesgo)
 - **Opción A (preferida):** `navigator.share({ files: [archivo.vcf] })`. iOS abre la hoja de compartir y la vista de contacto.
